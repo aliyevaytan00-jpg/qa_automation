@@ -1,8 +1,8 @@
 package stepDefinitions;
 
-import cucumber.api.Scenario;
-import cucumber.api.java.After;
-import cucumber.api.java.Before;
+import io.cucumber.java.Scenario;
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
@@ -27,9 +27,9 @@ public class ProductHooks {
         }
         try {
             if (scenario.isFailed()) {
-                scenario.write("Current Page URL is " + driver.getCurrentUrl());
+                System.out.println("Current Page URL is " + driver.getCurrentUrl());
                 byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
-                scenario.embed(screenshot, "image/png");
+                scenario.attach(screenshot, "image/png", "failure screenshot");
             }
         } catch (WebDriverException unsupportedScreenshot) {
             System.err.println(unsupportedScreenshot.getMessage());
