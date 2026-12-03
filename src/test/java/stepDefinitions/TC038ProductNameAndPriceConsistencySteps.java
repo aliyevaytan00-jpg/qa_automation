@@ -13,9 +13,9 @@ public class TC038ProductNameAndPriceConsistencySteps {
         return new ProductListingPage(ProductHooks.driver);
     }
 
-    @When("^the shopper opens the Fiction product details$")
-    public void openFiction() {
-        listName = "Fiction";
+    @When("^the shopper opens the (.+) product details$")
+    public void openProductDetails(String productName) {
+        listName = productName;
         listPrice = products().listPrice(listName);
         products().openProductByName(listName);
     }

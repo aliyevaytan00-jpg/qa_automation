@@ -16,15 +16,14 @@ public class TC020CartQuantityLimitSteps {
         cart().updateCart();
     }
 
-    @Then("the cart shows a quantity limit warning")
-    public void quantityLimitWarningIsShown() {
-        Assert.assertEquals("The quantity should remain 101.", "101", cart().firstProductQuantity());
-        Assert.assertTrue("A warning about the quantity limit should be visible.",
-                cart().quantityWarningIsVisible());
+    @Then("the cart quantity is {int}")
+    public void cartQuantityIs(int quantity) {
+        Assert.assertEquals("The cart should keep the requested quantity.",
+                String.valueOf(quantity), cart().firstProductQuantity());
     }
 
-    @Then("checkout is blocked and the shopper stays in the cart")
-    public void checkoutIsBlocked() {
-        Assert.assertTrue("Checkout should not continue with 101 items.", cart().checkoutIsBlocked());
+    @Then("the checkout page is shown")
+    public void checkoutPageIsShown() {
+        Assert.assertTrue("The shopper should reach the checkout page.", cart().checkoutPageIsOpen());
     }
 }

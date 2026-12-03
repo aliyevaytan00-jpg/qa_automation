@@ -1,30 +1,23 @@
 package stepDefinitions;
 
 import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
+import io.cucumber.datatable.DataTable;
 import org.junit.Assert;
 import pageObjects.ProductListingPage;
+
+import java.util.List;
+import java.util.Map;
 
 public class TC042DiscountedProductsSteps {
     private ProductListingPage products() {
         return new ProductListingPage(ProductHooks.driver);
     }
 
-    @Given("^the Health Book and Fiction products have a discount$")
-    public void discountedProductsExist() {
-        Assert.assertTrue("Health Book and Fiction should both show a discount.",
-                products().hasDiscountsFor("Health Book", "Fiction"));
-    }
-
-    @Then("^products are sorted by their current selling price from low to high$")
-    public void sellingPricesGoUp() {
-        Assert.assertTrue("Current selling prices should go from low to high.",
-                products().pricesAreSorted(true));
-    }
-
-    @Then("^products are sorted by their current selling price from high to low$")
-    public void sellingPricesGoDown() {
-        Assert.assertTrue("Current selling prices should go from high to low.",
-                products().pricesAreSorted(false));
+    @Given("these products have discounts:")
+    public void discountedProductsExist(DataTable table) {
+        List<String> names = table.asMaps(String.class, String.class).stream()
+                .map(row -> row.get("product")).toList();
+        Assert.assertTrue("All listed products should show a discount.",
+                products().hasDiscountsFor(names.toArray(new String[0])));
     }
 }

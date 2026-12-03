@@ -10,24 +10,17 @@ public class TC037ProductDetailsPageNavigationSteps {
         return new ProductListingPage(ProductHooks.driver);
     }
 
-    @When("^the shopper opens the Fiction product by its name$")
-    public void openFictionByName() {
-        products().openProductByName("Fiction");
+    @When("^the shopper opens the (.+) product by its (name|image)$")
+    public void openProductByLink(String productName, String linkType) {
+        if ("name".equals(linkType)) {
+            products().openProductByName(productName);
+        } else {
+            products().openProductByImage(productName);
+        }
     }
 
-    @Then("^the Fiction product details page is shown$")
-    public void fictionDetailsAreShown() {
-        Assert.assertEquals("Fiction", products().detailsName());
-    }
-
-    @When("^the shopper returns to the Books product list$")
-    public void returnToBooks() {
-        products().openBooks();
-        Assert.assertTrue(products().isBooksListOpen());
-    }
-
-    @When("^the shopper opens the Fiction product by its image$")
-    public void openFictionByImage() {
-        products().openProductByImage("Fiction");
+    @Then("^the (.+) product details page is shown$")
+    public void productDetailsAreShown(String productName) {
+        Assert.assertEquals(productName, products().detailsName());
     }
 }

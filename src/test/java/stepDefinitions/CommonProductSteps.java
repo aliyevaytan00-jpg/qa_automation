@@ -17,23 +17,15 @@ public class CommonProductSteps {
         Assert.assertTrue("The Books product list should be open.", products().isBooksListOpen());
     }
 
-    @When("^the shopper sorts products from low to high price$")
-    public void sortLowToHigh() {
-        products().sortLowToHigh();
+    @When("^the shopper sorts products from (low to high|high to low) price$")
+    public void sortProducts(String direction) {
+        products().sortByPrice(direction);
     }
 
-    @When("^the shopper sorts products from high to low price$")
-    public void sortHighToLow() {
-        products().sortHighToLow();
-    }
-
-    @Then("^the products are sorted from low to high price$")
-    public void pricesGoUp() {
-        Assert.assertTrue("Prices should go from low to high.", products().pricesAreSorted(true));
-    }
-
-    @Then("^the products are sorted from high to low price$")
-    public void pricesGoDown() {
-        Assert.assertTrue("Prices should go from high to low.", products().pricesAreSorted(false));
+    @Then("^the products are sorted from (low to high|high to low) price$")
+    public void pricesAreSorted(String direction) {
+        boolean ascending = "low to high".equals(direction);
+        Assert.assertTrue("Prices should be sorted from " + direction + ".",
+                products().pricesAreSorted(ascending));
     }
 }

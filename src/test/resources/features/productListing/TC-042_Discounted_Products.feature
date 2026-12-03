@@ -3,10 +3,16 @@ Feature: TC-042 Discounted products
   I want discounted products sorted by their current price
   So I can compare their prices correctly
 
-  Scenario: Sort discounted products by current selling price
+  Scenario Outline: Sort discounted products by current selling price
     Given the shopper is on the Books product list
-    And the Health Book and Fiction products have a discount
-    When the shopper sorts products from low to high price
-    Then products are sorted by their current selling price from low to high
-    When the shopper sorts products from high to low price
-    Then products are sorted by their current selling price from high to low
+    And these products have discounts:
+      | product     |
+      | Health Book |
+      | Fiction     |
+    When the shopper sorts products from <direction> price
+    Then the products are sorted from <direction> price
+
+    Examples:
+      | direction  |
+      | low to high|
+      | high to low|

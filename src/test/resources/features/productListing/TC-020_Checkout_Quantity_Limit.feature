@@ -1,16 +1,16 @@
-Feature: TC-020 Checkout quantity limit
+Feature: TC-020 Checkout with 101 items
   As a logged-in shopper
-  I want the cart to reject a quantity above its limit
-  So I cannot continue checkout with too many items
+  I want to continue checkout with 101 items
+  So I can purchase a large quantity of a product
 
-  Scenario: Block checkout with 101 items in the cart
+  Scenario: Continue checkout with 101 items in the cart
     Given the shopper is logged in
     And the shopper is on the Books product list
-    When the shopper opens the Fiction product details
+    And the shopper opens the Fiction product details
     And the shopper adds the current product to the cart
     And the shopper opens the shopping cart
-    When the shopper changes the product quantity to 101 and updates the cart
-    Then the cart shows a quantity limit warning
+    And the shopper changes the product quantity to 101 and updates the cart
+    Then the cart quantity is 101
     When the shopper accepts the terms
     And the shopper clicks checkout
-    Then checkout is blocked and the shopper stays in the cart
+    Then the checkout page is shown

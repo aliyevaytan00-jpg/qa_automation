@@ -2,10 +2,13 @@ package stepDefinitions;
 
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import io.cucumber.datatable.DataTable;
 import org.junit.Assert;
 import pageObjects.CheckoutAddressPage;
 
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 public class TC015ReturnFromShippingAddressSteps {
     private List<String> billingAddressBeforeShipping;
@@ -19,9 +22,13 @@ public class TC015ReturnFromShippingAddressSteps {
         Assert.assertTrue("The billing address step should be visible.", addresses().isBillingStepVisible());
     }
 
-    @When("the shopper enters valid billing address details and continues")
-    public void enterAddressAndContinue() {
-        addresses().enterValidBillingAddress();
+    @When("the shopper enters valid billing address details and continues:")
+    public void enterAddressAndContinue(DataTable table) {
+        Map<String, String> address = new HashMap<>();
+        for (Map<String, String> row : table.asMaps(String.class, String.class)) {
+            address.put(row.get("field"), row.get("value"));
+        }
+        addresses().enterBillingAddress(address);
         billingAddressBeforeShipping = addresses().billingAddressValues();
         addresses().continueToShipping();
     }

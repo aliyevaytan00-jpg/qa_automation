@@ -14,6 +14,8 @@ public class RegistrationPage {
     private static final By EMAIL = By.id("Email");
     private static final By PASSWORD = By.id("Password");
     private static final By CONFIRM_PASSWORD = By.id("ConfirmPassword");
+    private static final By REGISTER_OPTION = By.cssSelector(
+            ".checkout-as-guest-or-register-block .register-button, input.register-button, button.register-button");
     private static final By REGISTER_BUTTON = By.id("register-button");
     private static final By LOGOUT_LINK = By.cssSelector("a.ico-logout");
 
@@ -33,7 +35,7 @@ public class RegistrationPage {
     public void registerFromCheckoutAndReturnToCheckout() {
         TestCredentials.createFreshAccount();
         new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.elementToBeClickable(REGISTER_BUTTON)).click();
+                .until(ExpectedConditions.elementToBeClickable(REGISTER_OPTION)).click();
         new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.visibilityOfElementLocated(FIRST_NAME));
         fillAndSubmit();

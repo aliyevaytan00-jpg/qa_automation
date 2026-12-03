@@ -10,6 +10,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class CheckoutAddressPage {
     private static final By BILLING_STEP = By.id("checkout-step-billing");
@@ -37,7 +38,7 @@ public class CheckoutAddressPage {
         return isDisplayed(BILLING_STEP);
     }
 
-    public void enterValidBillingAddress() {
+    public void enterBillingAddress(Map<String, String> address) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         wait.until(ExpectedConditions.visibilityOfElementLocated(BILLING_STEP));
 
@@ -49,16 +50,17 @@ public class CheckoutAddressPage {
             }
         }
 
-        setField(FIRST_NAME, "Aytan");
-        setField(LAST_NAME, "Test");
+        setField(FIRST_NAME, address.get("first name"));
+        setField(LAST_NAME, address.get("last name"));
         setField(EMAIL, TestCredentials.email());
-        setField(CITY, "Riga");
-        setField(ADDRESS, "Test Street 1");
-        setField(POSTAL_CODE, "LV-1010");
-        setField(PHONE, "20000000");
+        setField(CITY, address.get("city"));
+        setField(ADDRESS, address.get("address"));
+        setField(POSTAL_CODE, address.get("postal code"));
+        setField(PHONE, address.get("phone"));
         List<WebElement> countries = driver.findElements(COUNTRY);
-        if (!countries.isEmpty()) {
-            new Select(countries.get(0)).selectByVisibleText("Latvia");
+        String country = address.get("country");
+        if (!countries.isEmpty() && country != null && !country.isBlank()) {
+            new Select(countries.get(0)).selectByVisibleText(country);
         }
     }
 

@@ -6,4 +6,8 @@ Feature: TC-005 Guest checkout options
   Scenario: Show guest checkout, registration, and login
     Given the shopper has a book in the cart
     When the shopper accepts the terms and continues to checkout
-    Then guest checkout, registration, and login options are shown
+    Then these checkout options are shown:
+      | option         |
+      | Guest checkout |
+      | Registration   |
+      | Login          |

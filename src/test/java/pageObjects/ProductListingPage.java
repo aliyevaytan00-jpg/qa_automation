@@ -82,6 +82,16 @@ public class ProductListingPage {
         new Select(driver.findElement(SORT_DROPDOWN)).selectByVisibleText("Price: High to Low");
     }
 
+    public void sortByPrice(String direction) {
+        if ("low to high".equalsIgnoreCase(direction)) {
+            sortLowToHigh();
+        } else if ("high to low".equalsIgnoreCase(direction)) {
+            sortHighToLow();
+        } else {
+            throw new IllegalArgumentException("Unknown price sort direction: " + direction);
+        }
+    }
+
     public int countProductsWithSamePrice() {
         Map<BigDecimal, Integer> counts = new LinkedHashMap<BigDecimal, Integer>();
         for (BigDecimal price : productPrices()) {
