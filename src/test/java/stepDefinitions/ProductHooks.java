@@ -9,30 +9,33 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import java.net.MalformedURLException;
-
-public class Hooks {
+public class ProductHooks {
     public static WebDriver driver;
-    static String libWithDriversLocation = System.getProperty("user.dir") + "\\lib\\";
+    private static final String DRIVER_PATH = System.getProperty("user.dir") + "\\lib\\chromedriver.exe";
 
     @Before
-    public void openBrowser() throws MalformedURLException {
-        System.setProperty("webdriver.chrome.driver", libWithDriversLocation + "chromedriver.exe");
+    public void openBrowser() {
+        System.setProperty("webdriver.chrome.driver", DRIVER_PATH);
         driver = new ChromeDriver();
         driver.manage().deleteAllCookies();
     }
 
     @After
-    public void embedScreenshot(Scenario scenario) {
-        if (scenario.isFailed()) {
-            try {
+    public void closeBrowser(Scenario scenario) {
+        if (driver == null) {
+            return;
+        }
+        try {
+            if (scenario.isFailed()) {
                 scenario.write("Current Page URL is " + driver.getCurrentUrl());
                 byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
                 scenario.embed(screenshot, "image/png");
-            } catch (WebDriverException somePlatformsDontSupportScreenshots) {
-                System.err.println(somePlatformsDontSupportScreenshots.getMessage());
             }
+        } catch (WebDriverException unsupportedScreenshot) {
+            System.err.println(unsupportedScreenshot.getMessage());
+        } finally {
+            driver.quit();
+            driver = null;
         }
-        driver.quit();
     }
 }

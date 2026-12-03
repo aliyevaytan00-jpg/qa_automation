@@ -11,7 +11,7 @@ public class TC041IdenticalPricesSteps {
     private Map<String, Integer> originalProducts;
 
     private ProductListingPage products() {
-        return new ProductListingPage(Hooks.driver);
+        return new ProductListingPage(ProductHooks.driver);
     }
 
     @Given("^at least two products have the same price$")

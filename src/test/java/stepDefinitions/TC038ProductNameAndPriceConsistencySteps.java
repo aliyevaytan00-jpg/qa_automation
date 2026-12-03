@@ -10,7 +10,7 @@ public class TC038ProductNameAndPriceConsistencySteps {
     private String listPrice;
 
     private ProductListingPage products() {
-        return new ProductListingPage(Hooks.driver);
+        return new ProductListingPage(ProductHooks.driver);
     }
 
     @When("^the shopper opens the Fiction product details$")

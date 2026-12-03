@@ -7,7 +7,7 @@ import pageObjects.ProductListingPage;
 
 public class TC042DiscountedProductsSteps {
     private ProductListingPage products() {
-        return new ProductListingPage(Hooks.driver);
+        return new ProductListingPage(ProductHooks.driver);
     }
 
     @Given("^the Health Book and Fiction products have a discount$")

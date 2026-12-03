@@ -11,7 +11,7 @@ public class TC043ProductListConsistencySteps {
     private Map<String, Integer> originalProducts;
 
     private ProductListingPage products() {
-        return new ProductListingPage(Hooks.driver);
+        return new ProductListingPage(ProductHooks.driver);
     }
 
     @When("^the shopper saves the product names in the list$")

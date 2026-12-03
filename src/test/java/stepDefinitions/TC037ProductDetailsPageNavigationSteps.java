@@ -7,7 +7,7 @@ import pageObjects.ProductListingPage;
 
 public class TC037ProductDetailsPageNavigationSteps {
     private ProductListingPage products() {
-        return new ProductListingPage(Hooks.driver);
+        return new ProductListingPage(ProductHooks.driver);
     }
 
     @When("^the shopper opens the Fiction product by its name$")

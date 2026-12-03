@@ -8,7 +8,7 @@ import pageObjects.ProductListingPage;
 
 public class CommonProductSteps {
     private ProductListingPage products() {
-        return new ProductListingPage(Hooks.driver);
+        return new ProductListingPage(ProductHooks.driver);
     }
 
     @Given("^the shopper is on the Books product list$")
