@@ -7,7 +7,7 @@
     <groupId>com.bootcamp.cucumber</groupId>
     <artifactId>cucumber_project</artifactId>
     <version>1.0</version>
-    <name>New Cucumber project</name>
+    <name>DemoWebShop Cucumber Tests</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
