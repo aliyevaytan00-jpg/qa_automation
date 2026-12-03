@@ -11,11 +11,10 @@ import org.openqa.selenium.chrome.ChromeDriver;
 
 public class ProductHooks {
     public static WebDriver driver;
-    private static final String DRIVER_PATH = System.getProperty("user.dir") + "\\lib\\chromedriver.exe";
 
     @Before
     public void openBrowser() {
-        System.setProperty("webdriver.chrome.driver", DRIVER_PATH);
+        // Let Selenium Manager select a ChromeDriver compatible with the installed Chrome.
         driver = new ChromeDriver();
         driver.manage().deleteAllCookies();
     }

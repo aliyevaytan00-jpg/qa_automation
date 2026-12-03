@@ -30,7 +30,17 @@ public class CheckoutPage {
         wait.until(ExpectedConditions.textToBePresentInElementLocated(By.cssSelector(".bar-notification"), "The product has been added"));
     }
 
+    public void addCurrentProductToCart() {
+        By addButton = By.cssSelector("input[id^='add-to-cart-button-'], button[id^='add-to-cart-button-']");
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.elementToBeClickable(addButton)).click();
+        wait.until(ExpectedConditions.textToBePresentInElementLocated(
+                By.cssSelector(".bar-notification"), "The product has been added"));
+    }
+
     public void openCart() {
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.invisibilityOfElementLocated(By.id("bar-notification")));
         driver.findElement(CART_LINK).click();
         new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.urlContains("/cart"));
@@ -52,6 +62,16 @@ public class CheckoutPage {
 
     public void clickCheckout() {
         driver.findElement(CHECKOUT).click();
+    }
+
+    public boolean termsWarningIsVisible() {
+        By warning = By.xpath("//*[contains(normalize-space(.), 'Please accept the terms of service before the next step.')]");
+        try {
+            return new WebDriverWait(driver, Duration.ofSeconds(5))
+                    .until(ExpectedConditions.visibilityOfElementLocated(warning)).isDisplayed();
+        } catch (org.openqa.selenium.TimeoutException exception) {
+            return false;
+        }
     }
 
     public boolean guestOptionIsVisible() {
