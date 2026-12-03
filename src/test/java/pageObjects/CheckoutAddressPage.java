@@ -47,7 +47,14 @@ public class CheckoutAddressPage {
             Select addresses = new Select(addressSelects.get(0));
             if (addresses.getOptions().stream().anyMatch(option -> option.getText().trim().equals("New Address"))) {
                 addresses.selectByVisibleText("New Address");
+                wait.until(ExpectedConditions.visibilityOfElementLocated(FIRST_NAME));
             }
+        }
+
+        List<WebElement> countries = driver.findElements(COUNTRY);
+        String country = address.get("country");
+        if (!countries.isEmpty() && country != null && !country.isBlank()) {
+            new Select(countries.get(0)).selectByVisibleText(country);
         }
 
         setField(FIRST_NAME, address.get("first name"));
@@ -57,11 +64,6 @@ public class CheckoutAddressPage {
         setField(ADDRESS, address.get("address"));
         setField(POSTAL_CODE, address.get("postal code"));
         setField(PHONE, address.get("phone"));
-        List<WebElement> countries = driver.findElements(COUNTRY);
-        String country = address.get("country");
-        if (!countries.isEmpty() && country != null && !country.isBlank()) {
-            new Select(countries.get(0)).selectByVisibleText(country);
-        }
     }
 
     public List<String> billingAddressValues() {
@@ -74,7 +76,8 @@ public class CheckoutAddressPage {
     }
 
     public void continueToShipping() {
-        driver.findElement(BILLING_CONTINUE).click();
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(BILLING_CONTINUE)).click();
         new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.visibilityOfElementLocated(SHIPPING_STEP));
     }
@@ -112,11 +115,10 @@ public class CheckoutAddressPage {
         if (value == null || value.isBlank()) {
             return;
         }
-        List<WebElement> fields = driver.findElements(locator);
-        if (!fields.isEmpty() && fields.get(0).isDisplayed() && fields.get(0).isEnabled()) {
-            fields.get(0).clear();
-            fields.get(0).sendKeys(value);
-        }
+        WebElement field = new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.visibilityOfElementLocated(locator));
+        field.clear();
+        field.sendKeys(value);
     }
 
     private boolean isDisplayed(By locator) {
