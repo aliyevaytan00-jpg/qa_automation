@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="153.361" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-03T19:33:48.903464800Z">
+<testcase classname="TC-005 Guest checkout options" name="Show guest checkout, registration, and login" time="22.045">
+<system-out><![CDATA[
+Given the shopper has a book in the cart....................................passed
+When the shopper accepts the terms and continues to checkout................passed
+Then these checkout options are shown:......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="TC-010 Terms are required for checkout" name="Stop checkout when terms are not accepted" time="9.451">
+<system-out><![CDATA[
+Given the shopper has a book in the cart....................................passed
+When the shopper tries to continue without accepting the terms..............passed
+Then the site asks the shopper to accept the terms..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="TC-015 Return from shipping address to billing address" name="Keep billing details when returning from shipping" time="18.096">
+<system-out><![CDATA[
+Given the shopper is logged in..............................................passed
+And the shopper has a book in the cart......................................passed
+When the shopper accepts the terms and continues to checkout................passed
+Then the billing address step is shown......................................passed
+When the shopper enters valid billing address details and continues:........passed
+Then the shipping address step is shown.....................................passed
+When the shopper returns to the billing address step........................passed
+Then the billing address details are unchanged and editable.................passed
+]]></system-out>
+</testcase>
+<testcase classname="TC-020 Checkout with 101 items" name="Continue checkout with 101 items in the cart" time="19.545">
+<system-out><![CDATA[
+Given the shopper is logged in..............................................passed
+And the shopper is on the Books product list................................passed
+And the shopper opens the Fiction product details...........................passed
+And the shopper adds the current product to the cart........................passed
+And the shopper opens the shopping cart.....................................passed
+And the shopper changes the product quantity to 101 and updates the cart....passed
+Then the cart quantity is 101...............................................passed
+When the shopper accepts the terms..........................................passed
+And the shopper clicks checkout.............................................passed
+Then the checkout page is shown.............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="TC-025 Complete checkout as a newly registered user" name="Register a new account and place an order" time="26.167">
+<system-out><![CDATA[
+Given the shopper has a book in the cart....................................passed
+When the shopper accepts the terms and continues to checkout................passed
+And the shopper registers a new account and returns to checkout.............passed
+Then the billing address step is shown......................................passed
+When the shopper enters valid billing address details and continues:........passed
+Then the shipping address step is shown.....................................passed
+When the shopper selects shipping and payment methods and confirms the order.passed
+Then the order confirmation is shown........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="TC-037 Product details page navigation" name="Open a product details page from its name or image - #1.1" time="4.557">
+<system-out><![CDATA[
+Given the shopper is on the Books product list..............................passed
+When the shopper opens the Fiction product by its name......................passed
+Then the Fiction product details page is shown..............................passed
+]]></system-out>
+</testcase>
+<testcase classname="TC-037 Product details page navigation" name="Open a product details page from its name or image - #1.2" time="4.937">
+<system-out><![CDATA[
+Given the shopper is on the Books product list..............................passed
+When the shopper opens the Fiction product by its image.....................passed
+Then the Fiction product details page is shown..............................passed
+]]></system-out>
+</testcase>
+<testcase classname="TC-038 Product name and price consistency" name="Product name and price match between list and details - #1.1" time="3.54">
+<system-out><![CDATA[
+Given the shopper is on the Books product list..............................passed
+When the shopper opens the Fiction product details..........................passed
+Then the product name matches the list......................................passed
+And the product price matches the list......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="TC-038 Product name and price consistency" name="Product name and price match between list and details - #1.2" time="3.705">
+<system-out><![CDATA[
+Given the shopper is on the Books product list..............................passed
+When the shopper opens the Health Book product details......................passed
+Then the product name matches the list......................................passed
+And the product price matches the list......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="TC-041 Identical prices" name="Keep all products with identical prices when sorting - #1.1" time="7.125">
+<system-out><![CDATA[
+Given the shopper is on the Books product list..............................passed
+And at least two products have the same price...............................passed
+When the shopper sorts products from low to high price......................passed
+Then the products are sorted from low to high price.........................passed
+And the product list has not changed........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="TC-041 Identical prices" name="Keep all products with identical prices when sorting - #1.2" time="4.28">
+<system-out><![CDATA[
+Given the shopper is on the Books product list..............................passed
+And at least two products have the same price...............................passed
+When the shopper sorts products from high to low price......................passed
+Then the products are sorted from high to low price.........................passed
+And the product list has not changed........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="TC-042 Discounted products" name="Sort discounted products by current selling price - #1.1" time="3.949">
+<system-out><![CDATA[
+Given the shopper is on the Books product list..............................passed
+And these products have discounts:..........................................passed
+When the shopper sorts products from low to high price......................passed
+Then the products are sorted from low to high price.........................passed
+]]></system-out>
+</testcase>
+<testcase classname="TC-042 Discounted products" name="Sort discounted products by current selling price - #1.2" time="13.014">
+<system-out><![CDATA[
+Given the shopper is on the Books product list..............................passed
+And these products have discounts:..........................................passed
+When the shopper sorts products from high to low price......................passed
+Then the products are sorted from high to low price.........................passed
+]]></system-out>
+</testcase>
+<testcase classname="TC-043 Product list consistency" name="Keep the same products after sorting - #1.1" time="4.458">
+<system-out><![CDATA[
+Given the shopper is on the Books product list..............................passed
+When the shopper saves the product names in the list........................passed
+And the shopper sorts products from low to high price.......................passed
+Then the products are sorted from low to high price.........................passed
+And the product names are unchanged.........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="TC-043 Product list consistency" name="Keep the same products after sorting - #1.2" time="7.275">
+<system-out><![CDATA[
+Given the shopper is on the Books product list..............................passed
+When the shopper saves the product names in the list........................passed
+And the shopper sorts products from high to low price.......................passed
+Then the products are sorted from high to low price.........................passed
+And the product names are unchanged.........................................passed
+]]></system-out>
+</testcase>
+</testsuite>
